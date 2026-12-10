@@ -99,10 +99,10 @@
 
 .media {
   grid-area: media;
-  display: grid;
-  place-items: center;
+  display: block;
   aspect-ratio: 1;
   padding: 6px;
+  overflow: hidden;
   border-radius: $radius-sm;
   background: var(--color-media);
 
