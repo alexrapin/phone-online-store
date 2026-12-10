@@ -12,7 +12,11 @@ type Listener = () => void;
 const listeners = new Set<Listener>();
 const cache = new Map<string, { raw: string | null; value: unknown }>();
 
-const parse = <T>(raw: string | null, fallback: T, isValid: (v: unknown) => v is T): T => {
+const parse = <T>(
+  raw: string | null,
+  fallback: T,
+  isValid: (v: unknown) => v is T,
+): T => {
   if (raw === null) {
     return fallback;
   }

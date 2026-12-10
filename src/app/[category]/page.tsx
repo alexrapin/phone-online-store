@@ -34,7 +34,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function CategoryPage({ params }: PageProps<'/[category]'>) {
+export default async function CategoryPage({
+  params,
+}: PageProps<'/[category]'>) {
   const { category } = await params;
 
   if (!isCategory(category)) {

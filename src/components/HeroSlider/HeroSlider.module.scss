@@ -49,22 +49,46 @@
 
 .violet {
   background:
-    radial-gradient(120% 90% at 85% 20%, rgb(168 85 247 / 55%) 0%, transparent 55%),
-    radial-gradient(90% 80% at 10% 100%, rgb(79 70 229 / 70%) 0%, transparent 60%),
+    radial-gradient(
+      120% 90% at 85% 20%,
+      rgb(168 85 247 / 55%) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 10% 100%,
+      rgb(79 70 229 / 70%) 0%,
+      transparent 60%
+    ),
     linear-gradient(135deg, #17123a 0%, #2a1f6b 55%, #3b2a8f 100%);
 }
 
 .ocean {
   background:
-    radial-gradient(110% 90% at 85% 15%, rgb(56 189 248 / 50%) 0%, transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, rgb(20 184 166 / 45%) 0%, transparent 60%),
+    radial-gradient(
+      110% 90% at 85% 15%,
+      rgb(56 189 248 / 50%) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 0% 100%,
+      rgb(20 184 166 / 45%) 0%,
+      transparent 60%
+    ),
     linear-gradient(135deg, #062033 0%, #0b3b5c 55%, #0f5a7a 100%);
 }
 
 .sunset {
   background:
-    radial-gradient(110% 90% at 85% 20%, rgb(251 146 60 / 55%) 0%, transparent 55%),
-    radial-gradient(90% 80% at 5% 100%, rgb(236 72 153 / 45%) 0%, transparent 60%),
+    radial-gradient(
+      110% 90% at 85% 20%,
+      rgb(251 146 60 / 55%) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 5% 100%,
+      rgb(236 72 153 / 45%) 0%,
+      transparent 60%
+    ),
     linear-gradient(135deg, #2a0f1f 0%, #5b1a3a 55%, #8a2b3f 100%);
 }
 
@@ -177,7 +201,11 @@
   position: absolute;
   inset: 15% 10%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 35%) 0%, transparent 65%);
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 35%) 0%,
+    transparent 65%
+  );
   filter: blur(20px);
 }
 

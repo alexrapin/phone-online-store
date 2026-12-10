@@ -69,8 +69,7 @@ export default function HomePage() {
     [...getHotPricesProducts(products)].sort(
       (a, b) =>
         getDiscountPercent(b.fullPrice, b.price) -
-          getDiscountPercent(a.fullPrice, a.price) ||
-        b.fullPrice - a.fullPrice,
+          getDiscountPercent(a.fullPrice, a.price) || b.fullPrice - a.fullPrice,
     ),
   );
 
@@ -101,7 +100,8 @@ export default function HomePage() {
   return (
     <div className={`container ${styles.page}`}>
       <h1 className={styles.title}>
-        Welcome to Nice Gadgets <span className={styles.titleAccent}>store!</span>
+        Welcome to Nice Gadgets{' '}
+        <span className={styles.titleAccent}>store!</span>
       </h1>
 
       <HeroSlider slides={HERO_SLIDES} />

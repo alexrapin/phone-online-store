@@ -3,7 +3,10 @@
 import { useState } from 'react';
 
 import { EmptyState } from '@/components/EmptyState/EmptyState';
-import { ProductGrid, ProductGridSkeleton } from '@/components/ProductGrid/ProductGrid';
+import {
+  ProductGrid,
+  ProductGridSkeleton,
+} from '@/components/ProductGrid/ProductGrid';
 import { SearchField } from '@/components/SearchField/SearchField';
 import { useStore } from '@/components/StoreProvider/StoreProvider';
 import { findProduct } from '@/lib/utils/findProduct';

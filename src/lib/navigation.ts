@@ -17,5 +17,7 @@ export const normalizePath = (pathname: string | null): string => {
 export const isActivePath = (pathname: string | null, href: string) => {
   const path = normalizePath(pathname);
 
-  return href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+  return href === '/'
+    ? path === '/'
+    : path === href || path.startsWith(`${href}/`);
 };

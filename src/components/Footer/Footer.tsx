@@ -62,7 +62,9 @@ export function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <p>© {new Date().getFullYear()} Nice Gadgets. Demo store, no real orders.</p>
+        <p>
+          © {new Date().getFullYear()} Nice Gadgets. Demo store, no real orders.
+        </p>
         <a
           href="https://github.com/alexrapin"
           className={styles.author}

@@ -89,7 +89,10 @@ export async function generateMetadata({
 
 // "spacegray" → "Space gray", "sierrablue" → "Sierra blue"
 const formatColorName = (color: string) => {
-  const spaced = color.replace(/([a-z])(gray|grey|blue|green|black|gold)$/i, '$1 $2');
+  const spaced = color.replace(
+    /([a-z])(gray|grey|blue|green|black|gold)$/i,
+    '$1 $2',
+  );
 
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 };
@@ -113,13 +116,15 @@ export default async function ProductPage({
     colorsAvailable,
     capacity,
     capacityAvailable,
-    priceRegular,
-    priceDiscount,
     description,
   } = details;
-  const discount = getDiscountPercent(priceRegular, priceDiscount);
+  // Prices come from the product list, the same source as cards, cart
+  // and sorting: the detail files disagree for ~50 items.
+  const { price, fullPrice } = product;
+  const discount = getDiscountPercent(fullPrice, price);
   const categoryInfo = CATEGORY_INFO[category];
-  const capacityLabel = category === 'accessories' ? 'Select size' : 'Select capacity';
+  const capacityLabel =
+    category === 'accessories' ? 'Select size' : 'Select capacity';
 
   const shortSpecs = [
     { title: TechSpecs.Screen, value: details.screen },
@@ -173,7 +178,14 @@ export default async function ProductPage({
                 return (
                   <li key={currentColor}>
                     <Link
-                      href={getProductLink(category, namespaceId, currentColor, capacity) || '#'}
+                      href={
+                        getProductLink(
+                          category,
+                          namespaceId,
+                          currentColor,
+                          capacity,
+                        ) || '#'
+                      }
                       className={`${styles.color} ${isActive ? styles.colorActive : ''}`}
                       aria-label={`Colour: ${label}`}
                       aria-current={isActive ? 'true' : undefined}
@@ -182,7 +194,9 @@ export default async function ProductPage({
                     >
                       <span
                         className={styles.swatch}
-                        style={{ backgroundColor: getNormalColor(currentColor) }}
+                        style={{
+                          backgroundColor: getNormalColor(currentColor),
+                        }}
                       />
                     </Link>
                   </li>
@@ -200,7 +214,14 @@ export default async function ProductPage({
                 return (
                   <li key={currentCapacity}>
                     <Link
-                      href={getProductLink(category, namespaceId, color, currentCapacity) || '#'}
+                      href={
+                        getProductLink(
+                          category,
+                          namespaceId,
+                          color,
+                          currentCapacity,
+                        ) || '#'
+                      }
                       className={`${styles.capacity} ${isActive ? styles.capacityActive : ''}`}
                       aria-current={isActive ? 'true' : undefined}
                       scroll={false}
@@ -215,12 +236,12 @@ export default async function ProductPage({
 
           <div className={styles.buy}>
             <p className={styles.price}>
-              <span className={styles.priceCurrent}>{formatPrice(priceDiscount)}</span>
+              <span className={styles.priceCurrent}>{formatPrice(price)}</span>
               {discount > 0 && (
                 <>
                   <s className={styles.priceOld}>
                     <span className="visually-hidden">Regular price </span>
-                    {formatPrice(priceRegular)}
+                    {formatPrice(fullPrice)}
                   </s>
                   <span className={styles.discount}>Save {discount}%</span>
                 </>

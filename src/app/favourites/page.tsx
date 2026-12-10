@@ -7,7 +7,8 @@ import styles from '../shared-page.module.scss';
 
 export const metadata: Metadata = {
   title: 'Favourites',
-  description: 'Products you saved at Nice Gadgets, ready to compare or add to cart.',
+  description:
+    'Products you saved at Nice Gadgets, ready to compare or add to cart.',
   alternates: { canonical: '/favourites/' },
   robots: { index: false, follow: true },
 };

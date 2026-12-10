@@ -31,7 +31,11 @@
 
   & + & {
     inset: 30px;
-    background: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface));
+    background: color-mix(
+      in srgb,
+      var(--color-accent) 18%,
+      var(--color-surface)
+    );
   }
 }
 
@@ -41,7 +45,11 @@
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.08em;
-  background: linear-gradient(180deg, var(--color-accent-soft), transparent 95%);
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-soft),
+    transparent 95%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

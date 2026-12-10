@@ -8,7 +8,8 @@ import styles from '../shared-page.module.scss';
 
 export const metadata: Metadata = {
   title: 'Cart',
-  description: 'Your Nice Gadgets cart: change quantities, remove items and see the total.',
+  description:
+    'Your Nice Gadgets cart: change quantities, remove items and see the total.',
   alternates: { canonical: '/cart/' },
   robots: { index: false, follow: true },
 };

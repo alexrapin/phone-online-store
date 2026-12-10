@@ -113,7 +113,12 @@ export function CartView() {
                   <Icon name="close" size={18} />
                 </button>
 
-                <Link href={url} className={styles.media} tabIndex={-1} aria-hidden="true">
+                <Link
+                  href={url}
+                  className={styles.media}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={asset(item.image)}
@@ -128,7 +133,11 @@ export function CartView() {
                   {item.name}
                 </Link>
 
-                <div className={styles.quantity} role="group" aria-label={`Quantity of ${item.name}`}>
+                <div
+                  className={styles.quantity}
+                  role="group"
+                  aria-label={`Quantity of ${item.name}`}
+                >
                   <button
                     type="button"
                     className={styles.qtyButton}
@@ -152,7 +161,9 @@ export function CartView() {
                   </button>
                 </div>
 
-                <p className={styles.price}>{formatPrice(item.price * item.quantity)}</p>
+                <p className={styles.price}>
+                  {formatPrice(item.price * item.quantity)}
+                </p>
               </li>
             );
           })}

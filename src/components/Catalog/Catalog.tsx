@@ -61,7 +61,10 @@ function CatalogView({ products, state, getPageHref, onChange }: ViewProps) {
           options={SORT_OPTIONS}
           disabled={!isInteractive}
           onChange={sort =>
-            onChange?.({ sort: sort === DEFAULT_SORT ? null : sort, page: null })
+            onChange?.({
+              sort: sort === DEFAULT_SORT ? null : sort,
+              page: null,
+            })
           }
         />
         <SelectField

@@ -43,7 +43,11 @@ function ActionLink({
         .filter(Boolean)
         .join(' ')}
       aria-current={isActive ? 'page' : undefined}
-      aria-label={hasCount ? `${label}, ${count} items` : label}
+      aria-label={
+        hasCount
+          ? `${label}, ${count} ${count === 1 ? 'item' : 'items'}`
+          : label
+      }
       onClick={onClick}
     >
       <span className={styles.actionIcon}>
@@ -109,11 +113,7 @@ export function HeaderNav() {
   ];
 
   const menu = (
-    <div
-      id={menuId}
-      ref={menuRef}
-      className={styles.mobileMenu}
-    >
+    <div id={menuId} ref={menuRef} className={styles.mobileMenu}>
       <nav aria-label="Main" className={styles.mobileNav}>
         <ul className={styles.mobileList}>
           {NAV_LINKS.map(({ href, label }, index) => {
@@ -123,7 +123,10 @@ export function HeaderNav() {
               <li key={href} style={{ animationDelay: `${index * 40}ms` }}>
                 <Link
                   href={href}
-                  className={[styles.mobileLink, isActive && styles.mobileLinkActive]
+                  className={[
+                    styles.mobileLink,
+                    isActive && styles.mobileLinkActive,
+                  ]
                     .filter(Boolean)
                     .join(' ')}
                   aria-current={isActive ? 'page' : undefined}

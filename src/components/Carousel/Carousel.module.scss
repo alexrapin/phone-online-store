@@ -86,7 +86,9 @@
   --gap: 12px;
 
   display: grid;
-  grid-auto-columns: calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
+  grid-auto-columns: calc(
+    (100% - (var(--visible) - 1) * var(--gap)) / var(--visible)
+  );
   grid-auto-flow: column;
   gap: var(--gap);
   // Room for the card hover shadow, which overflow would clip.

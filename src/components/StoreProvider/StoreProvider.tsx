@@ -152,7 +152,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       CART_KEY,
       getCart().map(item =>
         item.id === id
-          ? { ...item, quantity: Math.max(1, Math.min(99, item.quantity + delta)) }
+          ? {
+              ...item,
+              quantity: Math.max(1, Math.min(99, item.quantity + delta)),
+            }
           : item,
       ),
     );
@@ -189,7 +192,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       cart,
       favourites,
       cartCount: cart.reduce((sum, item) => sum + item.quantity, 0),
-      cartTotal: cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+      cartTotal: cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
+      ),
       isInCart: id => cartIds.has(id),
       isFavourite: id => favouriteIds.has(id),
       addToCart,

@@ -28,7 +28,10 @@ export function NotFoundContent() {
         icon="search"
         title="Product not found"
         text="This product may have been removed or the link is broken. Have a look at similar ones in the catalog."
-        action={{ href: `/${category}`, label: `See all ${CATEGORY_INFO[category].label.toLowerCase()}` }}
+        action={{
+          href: `/${category}`,
+          label: `See all ${CATEGORY_INFO[category].label.toLowerCase()}`,
+        }}
         secondaryAction={{ href: '/', label: 'Go to home' }}
       />
     );

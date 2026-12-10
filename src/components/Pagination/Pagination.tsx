@@ -26,7 +26,10 @@ export function Pagination({ page, pageCount, getHref, onNavigate }: Props) {
   return (
     <nav className={styles.pagination} aria-label="Pagination">
       {isFirst ? (
-        <span className={`${styles.arrow} ${styles.disabled}`} aria-hidden="true">
+        <span
+          className={`${styles.arrow} ${styles.disabled}`}
+          aria-hidden="true"
+        >
           <Icon name="chevron-left" size={18} />
         </span>
       ) : (
@@ -65,7 +68,10 @@ export function Pagination({ page, pageCount, getHref, onNavigate }: Props) {
       </ul>
 
       {isLast ? (
-        <span className={`${styles.arrow} ${styles.disabled}`} aria-hidden="true">
+        <span
+          className={`${styles.arrow} ${styles.disabled}`}
+          aria-hidden="true"
+        >
           <Icon name="chevron-right" size={18} />
         </span>
       ) : (

@@ -115,7 +115,13 @@ export function Gallery({ images, name }: Props) {
                 aria-current={index === active ? 'true' : undefined}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(src)} alt="" width={64} height={64} loading="lazy" />
+                <img
+                  src={asset(src)}
+                  alt=""
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                />
               </button>
             </li>
           ))}

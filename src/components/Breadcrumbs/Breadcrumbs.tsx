@@ -27,7 +27,11 @@ export function Breadcrumbs({ items }: Props) {
 
           return (
             <li key={label} className={styles.item}>
-              <Icon name="chevron-right" size={14} className={styles.separator} />
+              <Icon
+                name="chevron-right"
+                size={14}
+                className={styles.separator}
+              />
               {href && !isLast ? (
                 <Link href={href} className={styles.link}>
                   {label}

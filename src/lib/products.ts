@@ -7,11 +7,7 @@ import accessories from '@/data/accessories.json';
 import phones from '@/data/phones.json';
 import products from '@/data/products.json';
 import tablets from '@/data/tablets.json';
-import {
-  Product,
-  ProductCategory,
-  ProductDetails,
-} from '@/types/product';
+import { Product, ProductCategory, ProductDetails } from '@/types/product';
 
 // All data is read at build time: the site is exported as static HTML,
 // so these functions run only on the server during `next build`.
@@ -27,7 +23,9 @@ const withExistingImages = (item: ProductDetails): ProductDetails => ({
 });
 
 const detailsByCategory: Record<ProductCategory, ProductDetails[]> = {
-  [ProductCategory.Phones]: (phones as ProductDetails[]).map(withExistingImages),
+  [ProductCategory.Phones]: (phones as ProductDetails[]).map(
+    withExistingImages,
+  ),
   [ProductCategory.Tablets]: (tablets as ProductDetails[]).map(
     withExistingImages,
   ),

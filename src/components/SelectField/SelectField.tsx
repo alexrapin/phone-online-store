@@ -16,7 +16,13 @@ type Props = {
 
 // A native <select>: full keyboard and screen reader support for free,
 // and the platform picker on phones.
-export function SelectField({ label, value, options, onChange, disabled }: Props) {
+export function SelectField({
+  label,
+  value,
+  options,
+  onChange,
+  disabled,
+}: Props) {
   const id = useId();
 
   return (
