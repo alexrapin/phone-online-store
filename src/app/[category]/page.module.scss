@@ -1,0 +1,34 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding-top: 20px;
+
+  @include tablet {
+    gap: 24px;
+    padding-top: 28px;
+  }
+}
+
+.header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 4px;
+  animation: fade-up $duration-slow $ease both;
+}
+
+.title {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+
+  @include tablet {
+    font-size: 44px;
+  }
+}
+
+.count {
+  color: var(--color-text-secondary);
+}

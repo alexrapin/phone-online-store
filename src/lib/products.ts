@@ -65,3 +65,17 @@ export const getCategoryCounts = (): Record<ProductCategory, number> => ({
     ProductCategory.Accessories,
   ).length,
 });
+
+export const getProductByItemId = (itemId: string): Product | null =>
+  getAllProducts().find(product => product.itemId === itemId) ?? null;
+
+/** Item ids of every colour/capacity variant of the same model. */
+export const getVariantIds = (
+  category: ProductCategory,
+  namespaceId: string,
+): Set<string> =>
+  new Set(
+    detailsByCategory[category]
+      .filter(item => item.namespaceId === namespaceId)
+      .map(item => item.id),
+  );

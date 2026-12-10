@@ -1,0 +1,54 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.breadcrumbs {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list {
+  @include reset-list;
+
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+
+  &:last-child {
+    overflow: hidden;
+  }
+}
+
+.separator {
+  flex-shrink: 0;
+  margin-inline: 6px;
+  color: var(--color-text-muted);
+}
+
+.home,
+.link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 28px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  transition: color $duration-fast $ease;
+
+  @include hover {
+    color: var(--color-text);
+  }
+}
+
+.current {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

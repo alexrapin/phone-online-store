@@ -1,0 +1,67 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+
+  @include tablet {
+    padding: 20px;
+  }
+}
+
+.block {
+  border-radius: $radius-xs;
+  background: linear-gradient(
+    100deg,
+    var(--color-skeleton) 40%,
+    var(--color-skeleton-shine) 50%,
+    var(--color-skeleton) 60%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.4s linear infinite;
+}
+
+.media {
+  aspect-ratio: 1 / 0.94;
+  margin-bottom: 6px;
+  border-radius: $radius;
+}
+
+.line {
+  height: 14px;
+}
+
+.lineShort {
+  width: 60%;
+  height: 14px;
+}
+
+.price {
+  width: 40%;
+  height: 24px;
+  margin-block: 4px 8px;
+}
+
+.specs {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.spec {
+  height: 10px;
+}
+
+.button {
+  height: 40px;
+  margin-top: auto;
+  border-radius: 999px;
+}
