@@ -1,21 +1,26 @@
-// Design tokens carried over from the original site.
-// They will be revised during the redesign step.
-$tablet-min-width: 640px;
-$big-tablet-min-width: 786px;
-$desktop-min-width: 1200px;
-$small-nav-height: 48px;
-$big-nav-height: 64px;
-$border-color: #e2e6e9;
-$nav-link-color: #89939a;
-$nav-activelink-underline: #0f0f11;
-$arrow-border-color: #b4bdc3;
-$text-color: #0f0f11;
-$white-bg-color: white;
-$button-item-color: #4219d0;
-$bg-color: #fafbfc;
-$duration-time: 0.5s;
-$category-phone: #6d6474;
-$category-tablet: #8d8d92;
-$category-accessory: #973d5f;
-$button-hover-color: #17203166;
-$shadow-color: #0000000d;
+// Design tokens that Sass needs at compile time (breakpoints, sizes).
+// Colours live in CSS custom properties (see globals.scss) so the
+// dark theme can switch them with a single media query.
+
+$bp-tablet: 640px;
+$bp-md: 768px;
+$bp-desktop: 1200px;
+
+$container-width: 1200px;
+$gutter-mobile: 16px;
+$gutter-tablet: 24px;
+$gutter-desktop: 32px;
+
+$header-height-mobile: 60px;
+$header-height: 72px;
+
+$radius-xs: 8px;
+$radius-sm: 12px;
+$radius: 16px;
+$radius-lg: 24px;
+$radius-xl: 32px;
+
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$duration-fast: 0.15s;
+$duration: 0.25s;
+$duration-slow: 0.45s;

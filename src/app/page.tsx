@@ -14,7 +14,7 @@ export default function HomePage() {
   const counts = getCategoryCounts();
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <h1 className={styles.title}>Nice Gadgets — Next.js migration</h1>
       <p className={styles.note}>
         Step 1: new project skeleton. Data, images and fonts are wired up.
@@ -50,6 +50,6 @@ export default function HomePage() {
           </ul>
         </section>
       ))}
-    </main>
+    </div>
   );
 }
