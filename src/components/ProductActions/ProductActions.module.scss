@@ -1,0 +1,128 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cart {
+  @include reset-button;
+
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color $duration-fast $ease,
+    color $duration-fast $ease,
+    border-color $duration-fast $ease,
+    transform $duration-fast $ease;
+
+  @include hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.cartAdded {
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-success);
+
+  @include hover {
+    border-color: var(--color-danger);
+    background: transparent;
+    color: var(--color-danger);
+  }
+}
+
+.favourite {
+  @include reset-button;
+
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text);
+  transition:
+    border-color $duration-fast $ease,
+    color $duration-fast $ease,
+    transform $duration-fast $ease;
+
+  @include hover {
+    border-color: var(--color-text);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  svg {
+    transition: transform $duration $ease;
+  }
+}
+
+.favouriteActive {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
+  color: var(--color-danger);
+
+  @include hover {
+    border-color: var(--color-danger);
+  }
+
+  svg {
+    animation: heart-pop $duration-slow $ease;
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(0.6);
+  }
+
+  55% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.md {
+  .cart {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .favourite {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.lg {
+  .cart {
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .favourite {
+    width: 52px;
+    height: 52px;
+  }
+}

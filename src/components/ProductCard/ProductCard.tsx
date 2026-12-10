@@ -1,169 +1,92 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-import './ProductCard.scss';
-import React, { useContext } from 'react';
-import { Product, TechSpecs } from '../../types/types';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ScrollToTop } from '../../utils/scrollWindowTop';
-import { CatalogContext } from '../../context/CatalogContext';
-import { images } from '../../images';
-import classNames from 'classnames';
+import Link from 'next/link';
+
+import { ProductActions } from '@/components/ProductActions/ProductActions';
+import { asset } from '@/lib/asset';
+import { formatPrice } from '@/lib/utils/formatPrice';
+import { getDiscountPercent } from '@/lib/utils/getDiscountPercent';
+import { getProductUrl } from '@/lib/utils/getProductUrl';
+import { Product, TechSpecs } from '@/types/product';
+
+import styles from './ProductCard.module.scss';
 
 type Props = {
   product: Product;
-  translate: number | null;
-  brandNew?: boolean;
+  /** "Brand new models" show only the regular price, like the old site. */
+  showFullPriceOnly?: boolean;
+  /** Set for cards in the first visible row to skip lazy loading. */
+  priority?: boolean;
 };
 
-export const ProductCard: React.FC<Props> = ({
+export function ProductCard({
   product,
-  translate,
-  brandNew,
-}) => {
-  const [searchParams] = useSearchParams();
-  const { pathname } = useLocation();
-  const pathPage = pathname.split('/').slice(1)[0];
-  const {
-    addFavourites,
-    deleteFavourites,
-    addToCart,
-    deleteFromCart,
-    favouriteProducts,
-    cartProducts,
-  } = useContext(CatalogContext);
+  showFullPriceOnly = false,
+  priority = false,
+}: Props) {
+  const { name, image, price, fullPrice, screen, capacity, ram } = product;
+  const url = getProductUrl(product);
+  const discount = showFullPriceOnly ? 0 : getDiscountPercent(fullPrice, price);
 
-  const {
-    id,
-    itemId,
-    name,
-    fullPrice,
-    price,
-    screen,
-    capacity,
-    ram,
-    image,
-    category,
-  } = product;
-
-  const handleFavouriteChange = () => {
-    if (favouriteProducts.some(favourite => favourite.id === product.id)) {
-      if (pathPage !== 'favourites') {
-        deleteFavourites(product.id);
-      } else {
-        const productElement = document.querySelector(
-          `.productCard__item[data-item-id="${id}"]`,
-        );
-
-        if (productElement) {
-          productElement.classList.toggle('hidden');
-        }
-
-        setTimeout(() => {
-          deleteFavourites(product.id);
-        }, 300);
-      }
-    } else {
-      addFavourites(product);
-    }
-  };
-
-  const handleCartChange = () => {
-    if (cartProducts.some(cart => cart.id === product.id)) {
-      deleteFromCart(product.id);
-    } else {
-      addToCart(product);
-    }
-  };
+  const specs = [
+    { title: TechSpecs.Screen, value: screen },
+    { title: TechSpecs.Capacity, value: capacity },
+    { title: TechSpecs.RAM, value: ram },
+  ];
 
   return (
-    <div
-      className={classNames('productCard__item selection-off', {
-        'productCard__item-fix': translate !== null,
-      })}
-      style={{ transform: `translateX(${translate}px)` }}
-      data-item-id={id}
-    >
-      <Link
-        className="productCard__link"
-        onClick={ScrollToTop}
-        state={{ search: searchParams.toString() }}
-        to={`/${category}/${itemId}`}
-      >
-        <div className="productCard__imgBlock">
-          <img
-            src={image}
-            alt="phoneImage"
-            className="productCard__img selection-off"
-          />
-        </div>
-        <div className="productCard__item-top">
-          <span className="bodyText productCard__text">{name}</span>
-          <div className="productCard__priceBlock">
-            {!brandNew && <h3>{`$${price}`}</h3>}
-            <h3
-              className={classNames('productCard__priceBlock--fullPrice', {
-                'productCard__priceBlock--fullPrice-brandNew': brandNew,
-              })}
-            >
-              {`$${fullPrice}`}
-            </h3>
-          </div>
-        </div>
-        <div className="productCard__item-center">
-          <div className="productCard__item-center-param">
-            <span className="smallText productCard__item-center-param--left">
-              {TechSpecs.Screen}
-            </span>
-            <span className="productCard__item-center-param--right">
-              {screen}
-            </span>
-          </div>
-          <div className="productCard__item-center-param">
-            <span className="smallText productCard__item-center-param--left">
-              {TechSpecs.Capacity}
-            </span>
-            <span className="productCard__item-center-param--right">
-              {capacity}
-            </span>
-          </div>
-          <div className="productCard__item-center-param">
-            <span className="smallText productCard__item-center-param--left">
-              {TechSpecs.RAM}
-            </span>
-            <span className="productCard__item-center-param--right">{ram}</span>
-          </div>
-        </div>
-      </Link>
-
-      <div className="productCard__item-bottom">
-        {cartProducts.some(cart => cart.id === product.id) ? (
-          <button
-            onClick={handleCartChange}
-            className="
-              productCard__item-bottom--buttonCart
-              productCard__item-bottom--buttonCart-active
-            "
-          >
-            Added
-          </button>
-        ) : (
-          <button
-            onClick={handleCartChange}
-            className="productCard__item-bottom--buttonCart"
-          >
-            Add to cart
-          </button>
+    <article className={styles.card}>
+      <div className={styles.media}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset(image)}
+          alt={name}
+          className={styles.image}
+          width={208}
+          height={196}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        {discount > 0 && (
+          <span className={styles.badge}>
+            <span aria-hidden="true">−{discount}%</span>
+            <span className="visually-hidden">{discount}% off</span>
+          </span>
         )}
-        <button
-          className="productCard__item-bottom--buttonHeart button"
-          onClick={handleFavouriteChange}
-        >
-          {favouriteProducts.some(favourite => favourite.id === product.id) ? (
-            <img src={images.heartActive} alt="favourite" />
-          ) : (
-            <img src={images.heart} alt="favourite" />
-          )}
-        </button>
       </div>
-    </div>
+
+      <h3 className={styles.title}>
+        <Link href={url} className={styles.link}>
+          {name}
+        </Link>
+      </h3>
+
+      <p className={styles.price}>
+        {showFullPriceOnly ? (
+          <span className={styles.current}>{formatPrice(fullPrice)}</span>
+        ) : (
+          <>
+            <span className={styles.current}>{formatPrice(price)}</span>
+            {fullPrice > price && (
+              <s className={styles.old}>
+                <span className="visually-hidden">Regular price </span>
+                {formatPrice(fullPrice)}
+              </s>
+            )}
+          </>
+        )}
+      </p>
+
+      <dl className={styles.specs}>
+        {specs.map(({ title, value }) => (
+          <div key={title} className={styles.spec}>
+            <dt>{title}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className={styles.footer}>
+        <ProductActions product={product} />
+      </div>
+    </article>
   );
-};
+}

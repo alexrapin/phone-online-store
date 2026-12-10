@@ -1,0 +1,36 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  @include reset-button;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color $duration-fast $ease;
+
+  @include hover {
+    color: var(--color-text);
+
+    .icon {
+      border-color: var(--color-text);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  transition:
+    border-color $duration-fast $ease,
+    transform $duration $ease;
+}

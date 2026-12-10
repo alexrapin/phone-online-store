@@ -1,0 +1,159 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+  transition:
+    box-shadow $duration $ease,
+    transform $duration $ease,
+    border-color $duration $ease;
+
+  @include tablet {
+    padding: 20px;
+  }
+
+  @include hover {
+    border-color: transparent;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+
+    .image {
+      transform: scale(1.04);
+    }
+  }
+
+  &:focus-within {
+    border-color: var(--color-border-strong);
+  }
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 0.94;
+  margin-bottom: 16px;
+  border-radius: $radius;
+  background: var(--color-media);
+  overflow: hidden;
+}
+
+.image {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform $duration-slow $ease;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.title {
+  min-height: calc(1.4em * 2);
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+
+  @include tablet {
+    font-size: 15px;
+  }
+}
+
+.link {
+  @include line-clamp(2);
+
+  border-radius: 4px;
+
+  // Makes the whole card clickable while keeping a single link
+  // in the accessibility tree.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: $radius-lg;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.current {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+
+  @include tablet {
+    font-size: 22px;
+  }
+}
+
+.old {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.specs {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+}
+
+.spec {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  dt {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+}

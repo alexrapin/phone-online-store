@@ -1,0 +1,129 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 20px;
+
+  @include tablet {
+    gap: 24px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-size: 24px;
+
+  @include tablet {
+    font-size: 30px;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.seeAll {
+  display: none;
+  margin-right: 8px;
+  border-radius: 4px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 700;
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @include tablet {
+    display: inline;
+  }
+}
+
+.button {
+  @include reset-button;
+
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface);
+  transition:
+    border-color $duration-fast $ease,
+    background-color $duration-fast $ease,
+    opacity $duration-fast $ease;
+
+  @include hover {
+    border-color: var(--color-text);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+    border-color: var(--color-border-strong);
+  }
+}
+
+.track {
+  @include reset-list;
+  @include no-scrollbar;
+
+  --visible: 1.65;
+  --gap: 12px;
+
+  display: grid;
+  grid-auto-columns: calc(
+    (100% - (var(--visible) - 1) * var(--gap)) / var(--visible)
+  );
+  grid-auto-flow: column;
+  gap: var(--gap);
+  // Room for the card hover shadow, which overflow would clip.
+  margin: -16px (-$gutter-mobile) -32px;
+  padding: 16px $gutter-mobile 32px;
+  scroll-padding-inline: $gutter-mobile;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+
+  > li {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  @include tablet {
+    --visible: 2.6;
+    --gap: 16px;
+
+    margin-inline: -$gutter-tablet;
+    padding-inline: $gutter-tablet;
+    scroll-padding-inline: $gutter-tablet;
+  }
+
+  @include md {
+    --visible: 3.2;
+  }
+
+  @include desktop {
+    --visible: 4;
+    --gap: 20px;
+
+    // Align slides with the container edges on wide screens.
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}

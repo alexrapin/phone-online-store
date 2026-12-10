@@ -1,0 +1,107 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  @include desktop {
+    margin-top: 120px;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 32px;
+  padding-block: 40px 32px;
+
+  @include md {
+    grid-template-columns: 1.4fr 1fr auto;
+    align-items: start;
+    padding-block: 56px 40px;
+  }
+}
+
+.brand {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.tagline {
+  max-width: 280px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.heading {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list {
+  @include reset-list;
+
+  display: grid;
+  gap: 8px;
+}
+
+.link {
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color $duration-fast $ease;
+
+  @include hover {
+    color: var(--color-text);
+  }
+}
+
+.top {
+  @include md {
+    justify-self: end;
+  }
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 20px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  transition: color $duration-fast $ease;
+
+  @include hover {
+    color: var(--color-accent);
+  }
+}

@@ -1,0 +1,26 @@
+// Design tokens that Sass needs at compile time (breakpoints, sizes).
+// Colours live in CSS custom properties (see globals.scss) so the
+// dark theme can switch them with a single media query.
+
+$bp-tablet: 640px;
+$bp-md: 768px;
+$bp-desktop: 1200px;
+
+$container-width: 1200px;
+$gutter-mobile: 16px;
+$gutter-tablet: 24px;
+$gutter-desktop: 32px;
+
+$header-height-mobile: 60px;
+$header-height: 72px;
+
+$radius-xs: 8px;
+$radius-sm: 12px;
+$radius: 16px;
+$radius-lg: 24px;
+$radius-xl: 32px;
+
+$ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+$duration-fast: 0.15s;
+$duration: 0.25s;
+$duration-slow: 0.45s;

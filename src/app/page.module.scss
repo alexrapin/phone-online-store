@@ -1,0 +1,52 @@
+@use '../styles/vars' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 24px;
+
+  @include tablet {
+    gap: 72px;
+    padding-top: 32px;
+  }
+
+  @include desktop {
+    gap: 88px;
+    padding-top: 40px;
+  }
+
+  > :first-child + * {
+    margin-top: -32px;
+
+    @include tablet {
+      margin-top: -44px;
+    }
+
+    @include desktop {
+      margin-top: -56px;
+    }
+  }
+}
+
+.title {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  animation: fade-up $duration-slow $ease both;
+
+  @include tablet {
+    font-size: 40px;
+  }
+
+  @include desktop {
+    font-size: 48px;
+  }
+}
+
+.titleAccent {
+  background: linear-gradient(90deg, var(--color-accent), #c026d3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

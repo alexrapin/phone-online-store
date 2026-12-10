@@ -1,0 +1,33 @@
+@use '../../styles/vars' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: $radius-xs;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.mark {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform $duration $ease;
+
+  .logo:hover & {
+    transform: rotate(-8deg) scale(1.04);
+  }
+}
+
+.text {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.accent {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
