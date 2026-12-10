@@ -1,0 +1,21 @@
+@use '../styles/vars' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 20px;
+
+  @include tablet {
+    padding-top: 28px;
+  }
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+  margin-bottom: 20px;
+}

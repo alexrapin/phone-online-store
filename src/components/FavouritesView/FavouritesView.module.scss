@@ -1,0 +1,36 @@
+@use '../../styles/vars' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  @include md {
+    grid-template-columns: 1fr 360px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+}
+
+.title {
+  margin-bottom: 6px;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+
+  @include tablet {
+    font-size: 44px;
+  }
+}
+
+.count {
+  color: var(--color-text-secondary);
+}
+
+.nothing {
+  padding: 48px 16px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: $radius-lg;
+  color: var(--color-text-secondary);
+  text-align: center;
+}

@@ -4,6 +4,7 @@ import { Manrope } from 'next/font/google';
 import { Footer } from '@/components/Footer/Footer';
 import { Header } from '@/components/Header/Header';
 import { LegacyHashRedirect } from '@/components/LegacyHashRedirect/LegacyHashRedirect';
+import { NavigationTracker } from '@/components/NavigationTracker/NavigationTracker';
 import { StoreProvider } from '@/components/StoreProvider/StoreProvider';
 import { asset } from '@/lib/asset';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
@@ -57,6 +58,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </StoreProvider>
+        <NavigationTracker />
         <LegacyHashRedirect />
       </body>
     </html>
